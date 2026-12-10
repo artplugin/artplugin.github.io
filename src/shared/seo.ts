@@ -117,9 +117,15 @@ function ensureMeta(selector: string, attrs: Record<string, string>): HTMLMetaEl
 }
 
 export function applySeo(pathname: string): void {
+  // GitHub Pages serves SPA sub-routes at trailing-slash URLs (/pricing/);
+  // normalize so exact ROUTES keys match regardless of the trailing slash.
+  const key =
+    pathname.length > 1 && pathname.endsWith('/')
+      ? pathname.slice(0, -1)
+      : pathname;
   const entry =
-    ROUTES[pathname] ??
-    PREFIXES.find(([prefix]) => pathname.startsWith(prefix))?.[1] ??
+    ROUTES[key] ??
+    PREFIXES.find(([prefix]) => key.startsWith(prefix))?.[1] ??
     NOT_FOUND;
 
   document.title = entry.title;
@@ -143,6 +149,5 @@ export function applySeo(pathname: string): void {
     canonical.setAttribute('rel', 'canonical');
     document.head.appendChild(canonical);
   }
-  canonical.href =
-    SITE_ORIGIN + (pathname === '/' ? '/' : pathname);
+  canonical.href = SITE_ORIGIN + (key === '/' ? '/' : `${key}/`);
 }
