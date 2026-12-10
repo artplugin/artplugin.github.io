@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0C" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EE" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ArtPlugin" />
+    <meta
+      name="description"
+      content="ArtPlugin is the official home of professional creative software — photo, video, audio, vector, effect, motion and design applications for people, and the AI agents working beside them. Create Beyond Limits."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sunil Nayak" />
+    <link rel="canonical" href="https://artplugin.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArtPlugin" />
+    <meta property="og:title" content="ArtPlugin — Professional Creative Software Suite" />
+    <meta
+      property="og:description"
+      content="Official ArtPlugin website. Professional creative applications for photo, video, audio, vector, effect, motion and design. Create Beyond Limits."
+    />
+    <meta property="og:url" content="https://artplugin.net/" />
+    <meta property="og:image" content="https://artplugin.net/icon-512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ArtPlugin — Professional Creative Software Suite" />
+    <meta
+      name="twitter:description"
+      content="Official ArtPlugin website. Professional creative applications for photo, video, audio, vector, effect, motion and design. Create Beyond Limits."
+    />
+    <meta name="twitter:image" content="https://artplugin.net/icon-512.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://artplugin.net/#organization",
+            "name": "ArtPlugin",
+            "url": "https://artplugin.net/",
+            "logo": "https://artplugin.net/icon-512.png",
+            "founder": { "@type": "Person", "name": "Sunil Nayak" },
+            "sameAs": ["https://github.com/artplugin"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://artplugin.net/#website",
+            "name": "ArtPlugin",
+            "alternateName": "Art Plugin",
+            "url": "https://artplugin.net/",
+            "publisher": { "@id": "https://artplugin.net/#organization" },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+    <title>ArtPlugin — Professional Creative Software Suite | Official Website</title>
+    <script>
+      // Apply saved theme before first paint (no flash).
+      try {
+        var t = localStorage.getItem('artplugin-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
