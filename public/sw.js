@@ -2,7 +2,7 @@
    Simple, dependency-free: precache the shell, network-first for
    navigations (falling back to the cached shell offline), and
    stale-while-revalidate for static assets. */
-const CACHE = 'artplugin-shell-v1';
+const CACHE = 'artplugin-shell-v2';
 const PRECACHE = [
   '/',
   '/index.html',

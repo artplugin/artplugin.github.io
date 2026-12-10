@@ -18,6 +18,7 @@ import AdminPage from './admin-panel/AdminPage';
 import NotFoundPage from './public-website/NotFoundPage';
 import { getSiteSettings } from './shared/data';
 import { useActivityTracking } from './shared/analytics';
+import { applySeo } from './shared/seo';
 
 function ActivityTracker() {
   useActivityTracking();
@@ -28,6 +29,14 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0 });
+  }, [pathname]);
+  return null;
+}
+
+function SeoUpdater() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    applySeo(pathname);
   }, [pathname]);
   return null;
 }
@@ -49,6 +58,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <SeoUpdater />
       <ActivityTracker />
       <Header />
       <main>
