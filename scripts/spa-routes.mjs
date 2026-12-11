@@ -76,9 +76,13 @@ async function fetchSlugs(table, query) {
   }
 }
 
+// No static fallbacks: tutorials/news detail pages are generated only when
+// real content exists in Supabase (published DB rows). Fallback slugs for
+// never-published content created soft-404 pages, so they stay out of the
+// sitemap until an editor publishes them.
 const FALLBACK = {
-  tutorials: ['first-vector-shape'],
-  news: ['welcome-to-artplugin', 'why-local-first', 'ai-plugins-ecosystem'],
+  tutorials: [],
+  news: [],
 };
 
 const detailSources = [

@@ -1,10 +1,10 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { CatalogApp } from './catalog';
 
-/** Sets document.title as "<page> - ArtPlugin" (or just ArtPlugin). */
+/** Sets document.title as "<page> — ArtPlugin" (or just ArtPlugin). */
 export function usePageTitle(page?: string) {
   useEffect(() => {
-    document.title = page ? `${page} - ArtPlugin` : 'ArtPlugin';
+    document.title = page ? `${page} — ArtPlugin` : 'ArtPlugin';
   }, [page]);
 }
 
